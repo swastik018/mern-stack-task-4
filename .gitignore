@@ -9,8 +9,9 @@ backend/.env
 
 # Build outputs
 dist/
-build/
 
-# System & IDE files
-.DS_Store
+# PDF files
+*.pdf
+
+# Logs
 *.log
