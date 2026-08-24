@@ -1,0 +1,282 @@
+:root {
+  --bg-cartoon: #181528;
+  --card-bg: #25213b;
+  --card-border: #443c68;
+  
+  --pop-pink: #ff6b9b;
+  --pop-purple: #a78bfa;
+  --pop-yellow: #facc15;
+  --pop-cyan: #38bdf8;
+  --pop-mint: #34d399;
+  --pop-orange: #fb923c;
+  
+  --text-main: #ffffff;
+  --text-muted: #c4b5fd;
+  --text-dim: #8b5cf6;
+  
+  --shadow-cartoon: 5px 5px 0px #0f0d1b;
+  --shadow-cartoon-lg: 8px 8px 0px #0f0d1b;
+  --shadow-glow-pink: 0 0 20px rgba(255, 107, 155, 0.4);
+  --shadow-glow-cyan: 0 0 20px rgba(56, 189, 248, 0.4);
+  
+  --font-heading: 'Fredoka', 'Quicksand', sans-serif;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-cartoon);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 107, 155, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.08) 0%, transparent 35%);
+  background-attachment: fixed;
+}
+
+/* Floating animated background stickers */
+body::before, body::after {
+  content: '✨';
+  position: fixed;
+  font-size: 2rem;
+  opacity: 0.6;
+  animation: floatSticker 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before { top: 12%; left: 5%; animation-delay: 0s; }
+body::after { bottom: 12%; right: 5%; animation-delay: 2s; content: '🎨'; }
+
+/* Animations */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85) translateY(20px);
+  }
+  70% {
+    transform: scale(1.03) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes floatSticker {
+  0% { transform: translateY(0px) rotate(-5deg); }
+  100% { transform: translateY(-15px) rotate(10deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg) scale(1.02); }
+  75% { transform: rotate(3deg) scale(1.02); }
+}
+
+@keyframes jelly {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.12, 0.88); }
+  40% { transform: scale(0.88, 1.12); }
+  50% { transform: scale(1.05, 0.95); }
+  65% { transform: scale(0.98, 1.02); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 5px 5px 0px #0f0d1b, 0 0 15px rgba(255, 107, 155, 0.3);
+  }
+  50% {
+    box-shadow: 5px 5px 0px #0f0d1b, 0 0 30px rgba(56, 189, 248, 0.5);
+  }
+}
+
+h1, h2, h3, h4, .cartoon-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.5px;
+}
+
+.cartoon-card {
+  background: var(--card-bg);
+  border: 3.5px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-cartoon-lg);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.cartoon-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--pop-purple);
+  box-shadow: 10px 10px 0px #0f0d1b;
+}
+
+.btn-cartoon-primary {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--pop-pink) 0%, #e879f9 100%);
+  color: #ffffff;
+  border: 3px solid #0f0d1b;
+  border-radius: 20px;
+  padding: 12px 28px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 4px 4px 0px #0f0d1b;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.btn-cartoon-primary:hover {
+  transform: translate(-2px, -2px) scale(1.03);
+  box-shadow: 7px 7px 0px #0f0d1b;
+  animation: wiggle 0.4s ease infinite alternate;
+}
+
+.btn-cartoon-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #0f0d1b;
+}
+
+.btn-cartoon-secondary {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #312b4e;
+  color: var(--pop-yellow);
+  border: 3px solid #0f0d1b;
+  border-radius: 20px;
+  padding: 10px 22px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 4px 4px 0px #0f0d1b;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-cartoon-secondary:hover {
+  background: #3d3663;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #0f0d1b;
+  color: #fff;
+}
+
+.btn-cartoon-danger {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: #f43f5e;
+  color: #ffffff;
+  border: 3px solid #0f0d1b;
+  border-radius: 18px;
+  padding: 10px 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 4px 4px 0px #0f0d1b;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-cartoon-danger:hover {
+  background: #e11d48;
+  transform: translate(-2px, -2px) rotate(-2deg);
+  box-shadow: 6px 6px 0px #0f0d1b;
+}
+
+.input-cartoon {
+  width: 100%;
+  background: #181528;
+  border: 3px solid var(--card-border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  padding-left: 48px;
+  color: #ffffff;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: inset 3px 3px 0px rgba(0, 0, 0, 0.3);
+}
+
+.input-cartoon:focus {
+  border-color: var(--pop-pink);
+  background: #1e1935;
+  transform: translateY(-2px);
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 107, 155, 0.3);
+}
+
+.cartoon-badge {
+  font-family: var(--font-heading);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 2.5px solid #0f0d1b;
+  box-shadow: 2px 2px 0px #0f0d1b;
+}
+
+.badge-pop-pink {
+  background: var(--pop-pink);
+  color: #ffffff;
+}
+
+.badge-pop-yellow {
+  background: var(--pop-yellow);
+  color: #181528;
+}
+
+.badge-pop-mint {
+  background: var(--pop-mint);
+  color: #0f0d1b;
+}
+
+.badge-pop-cyan {
+  background: var(--pop-cyan);
+  color: #0f0d1b;
+}
+
+.badge-pop-purple {
+  background: var(--pop-purple);
+  color: #ffffff;
+}
+
+/* Floating animation helper class */
+.animate-float {
+  animation: floatSticker 3s ease-in-out infinite alternate;
+}
+
+.animate-pulse-jelly {
+  animation: jelly 2s ease infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cartoon);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 5px;
+  border: 2px solid var(--bg-cartoon);
+}
